@@ -218,6 +218,19 @@ if (quiz) {
         }
 
         progressElement.style.width = "100%";
+
+        // ===== SAUVEGARDE DU DASHBOARD =====
+
+        let stats = JSON.parse(
+            localStorage.getItem("cyberSafeStats") ||
+            '{"points":0,"quizCount":0,"bestScore":0}'
+        );
+
+        stats.points += score * 10;
+        stats.quizCount++;
+        stats.bestScore = Math.max(stats.bestScore, score);
+
+        localStorage.setItem("cyberSafeStats", JSON.stringify(stats));
     }
 
     document.getElementById("restart").addEventListener("click", () => {
@@ -227,4 +240,105 @@ if (quiz) {
         startElement.classList.remove("hidden");
         progressElement.style.width = "0%";
     });
+}
+
+// ===== SIMULATEUR DE MOT DE PASSE =====
+
+const passwordInput = document.getElementById("password");
+
+if (passwordInput) {
+    const strengthText = document.getElementById("strengthText");
+    const strengthBar = document.getElementById("strengthBar");
+    const passwordTips = document.getElementById("passwordTips");
+
+    passwordInput.addEventListener("input", () => {
+        const password = passwordInput.value;
+        let score = 0;
+
+        if (password.length >= 12) score++;
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+        if (/[0-9]/.test(password)) score++;
+        if (/[^A-Za-z0-9]/.test(password)) score++;
+
+        const messages = [
+            "🔴 Très faible",
+            "🔴 Faible",
+            "🟠 Moyen",
+            "🟢 Fort",
+            "🟢 Très fort"
+        ];
+
+        strengthText.textContent = password.length === 0
+            ? "En attente..."
+            : messages[score];
+
+        strengthBar.style.width = (score * 25) + "%";
+
+        const colors = [
+            "#ff3333",
+            "#ff6633",
+            "#ffaa00",
+            "#aaff00",
+            "#00ff99"
+        ];
+
+        strengthBar.style.background = colors[score];
+        strengthBar.style.boxShadow = `0 0 15px ${colors[score]}`;
+
+        const checks = [
+            password.length >= 12,
+            /[a-z]/.test(password) && /[A-Z]/.test(password),
+            /[0-9]/.test(password),
+            /[^A-Za-z0-9]/.test(password)
+        ];
+
+        passwordTips.innerHTML = checks.map((ok, i) =>
+            `<li>${ok ? "✅" : "❌"} ${
+                [
+                    "Au moins 12 caractères",
+                    "Majuscules et minuscules",
+                    "Des chiffres",
+                    "Des caractères spéciaux"
+                ][i]
+            }</li>`
+        ).join("");
+    });
+}
+
+// ===== DASHBOARD CYBERSAFE =====
+
+const dashboard = document.getElementById("points");
+
+if (dashboard) {
+    const stats = JSON.parse(
+        localStorage.getItem("cyberSafeStats") ||
+        '{"points":0,"quizCount":0,"bestScore":0}'
+    );
+
+    const badges = [];
+
+    if (stats.quizCount >= 1) badges.push("🔒 Débutant");
+    if (stats.bestScore >= 7) badges.push("🛡️ Expert");
+    if (stats.quizCount >= 5) badges.push("🚀 Champion");
+
+    dashboard.textContent = stats.points + " points";
+
+    document.getElementById("badges").textContent =
+        badges.length + " badge(s)";
+
+    document.getElementById("quizCount").textContent =
+        stats.quizCount;
+
+    document.getElementById("badgeList").innerHTML =
+        badges.length
+            ? badges.map(badge => `<article>${badge}</article>`).join("")
+            : "<p>Termine ton premier quiz pour gagner un badge !</p>";
+
+    const progress = Math.min(stats.quizCount * 20, 100);
+
+    document.getElementById("progressText").textContent =
+        progress + " % de progression";
+
+    document.getElementById("dashboardProgress").style.width =
+        progress + "%";
 }

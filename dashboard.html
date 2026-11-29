@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CyberSafe</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">CYBER<span class="gradient-text">SAFE</span></div>
+    <p>Ton espace de progression</p>
+</header>
+
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="simulateur.html">Simulateur</a>
+    <a class="active" href="dashboard.html">Dashboard</a>
+</nav>
+
+<main>
+    <section class="hero">
+        <span class="tag">● CENTRE DE CONTRÔLE</span>
+        <h2>Mon <span class="gradient-text">Dashboard</span></h2>
+        <p>Suis tes progrès et débloque des récompenses !</p>
+    </section>
+
+    <section class="cartes">
+        <article>
+            <div class="emoji">⭐</div>
+            <h3 id="points">0 points</h3>
+            <p>Ton total de points</p>
+        </article>
+
+        <article>
+            <div class="emoji">🏆</div>
+            <h3 id="badges">0 badge</h3>
+            <p>Récompenses débloquées</p>
+        </article>
+
+        <article>
+            <div class="emoji">🧠</div>
+            <h3 id="quizCount">0</h3>
+            <p>Quiz terminés</p>
+        </article>
+    </section>
+
+    <section class="encadre">
+        <h3>🎖️ Mes badges</h3>
+        <div id="badgeList" class="cartes">
+            <article>🔒 Débutant<br><small>Termine ton premier quiz</small></article>
+            <article>🛡️ Expert<br><small>Obtiens au moins 7/8</small></article>
+            <article>🚀 Champion<br><small>Termine 5 quiz</small></article>
+        </div>
+    </section>
+
+    <section class="encadre">
+        <h3>📊 Ma progression</h3>
+        <p id="progressText">0 % de progression</p>
+        <div class="progress-container">
+            <div id="dashboardProgress"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© <span class="year"></span> CyberSafe</p>
+</footer>
+
+</body>
+</html>

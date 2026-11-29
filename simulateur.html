@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur | CyberSafe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Cyber<span>Safe</span></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="simulateur.html">Simulateur</a>
+    </nav>
+  </header>
+
+  <main class="container reveal">
+    <h1>🔐 Simulateur de mot de passe</h1>
+    <p>Découvre comment rendre un mot de passe plus robuste.</p>
+
+    <section class="card">
+      <label for="password">Mot de passe fictif :</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Écris un mot de passe de test..."
+        autocomplete="off"
+      >
+
+      <p id="strengthText">En attente...</p>
+
+      <div class="progress-container">
+        <div id="strengthBar"></div>
+      </div>
+
+      <ul id="passwordTips">
+        <li>Au moins 12 caractères</li>
+        <li>Des lettres majuscules et minuscules</li>
+        <li>Des chiffres</li>
+        <li>Des caractères spéciaux</li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
